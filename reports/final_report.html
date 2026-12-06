@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sakina Lord">
+
+<title>Exoplanets</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="final_report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="final_report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="final_report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="final_report_files/libs/quarto-html/popper.min.js"></script>
+<script src="final_report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="final_report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="final_report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="final_report_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="final_report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="final_report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="final_report_files/libs/bootstrap/bootstrap-6e61076620074f76cf25d713a1afed61.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Exoplanets</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sakina Lord </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>This analysis uses data from the <a href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&amp;config=PSCompPars">NASA Exoplanet archive</a> Planetary Systems Composite Data (<code>pscomppars</code>) data set. This dataset contains information about known expolanets, including their method of discovery, stellar system, and orbit among other points. This dataset is derived from the Planetary Systems (<code>ps</code>) dataset in the same Exoplanet Archive using the <code>defalut_flg</code> value. How this is done precicesly can be found in the data set <a href="https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html">documentation</a>[2].</p>
+<p>The unit of observation in the Composite data set is one confirmed exoplanet, with measurements coaleced into one row per planet based on the the Planetary Systems data which contains multiple rows per planet as the observational unit of the Planetary Systems set is one row per exoplanet x parameter measurement reference pair. Thus, a limitation of this dataset is that data accross a single row for a single planet and it’s stellar body may have values that disagree slightly with each other as they come from multiple sources. Another limitation is that this data exhibits selection bias as it only contains confirmed exoplanets. Discovering and confirming exoplanets is easier to do on larger bodies and closer systems.</p>
+<p>This analysis seeks to compare the relationship between planetary mass, host mass, and orbital radius with the discovery method of that exoplanet. The original data contains 6467 observations accross ~187 fields. This analysis calls only the following columns from the Table Accesss Protocal (TAP) interface using python’s <code>requests</code> library. Different fields can be selected by changing the <code>COLUMNS</code> list in <code>src/pull_data.py</code>. Descriptions are from the <a href="https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html">data dictionary</a> provided alongside the dataset [4].</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 34%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Raw column name</th>
+<th>Processed name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pl_name</code></td>
+<td>planet_name</td>
+<td>Planet name</td>
+</tr>
+<tr class="even">
+<td><code>hostname</code></td>
+<td>star_name</td>
+<td>Stellar host name</td>
+</tr>
+<tr class="odd">
+<td><code>discoverymethod</code></td>
+<td>method</td>
+<td>Method by which the planet was first identified</td>
+</tr>
+<tr class="even">
+<td><code>disc_year</code></td>
+<td>year</td>
+<td>Year of discovery</td>
+</tr>
+<tr class="odd">
+<td><code>pl_orbper</code></td>
+<td>orbit_period</td>
+<td>Orbital period (days)</td>
+</tr>
+<tr class="even">
+<td><code>pl_rade</code></td>
+<td>planet_radius</td>
+<td>Planet radius (units of Earth radius)</td>
+</tr>
+<tr class="odd">
+<td><code>pl_bmasse</code></td>
+<td>planet_mass</td>
+<td>Best estimate availiable of planet mass (units of Earth masses)</td>
+</tr>
+<tr class="even">
+<td><code>pl_orbsmax</code></td>
+<td>orbit_radius</td>
+<td>Orbit semi-major axis (astronomical units)</td>
+</tr>
+<tr class="odd">
+<td><code>st_mass</code></td>
+<td>star_mass</td>
+<td>Stellar mass of host star (units of Sun mass)</td>
+</tr>
+<tr class="even">
+<td><code>st_rad</code></td>
+<td>star_radius</td>
+<td>Stellar radius (units of Sun radius)</td>
+</tr>
+<tr class="odd">
+<td><code>st_teff</code></td>
+<td>star_temp</td>
+<td>Stellar Effective Temparature (Kelvin)</td>
+</tr>
+<tr class="even">
+<td><code>sy_dist</code></td>
+<td>distance</td>
+<td>Distance to planetary system (parsecs)</td>
+</tr>
+<tr class="odd">
+<td><code>sy_snum</code></td>
+<td>num_stars</td>
+<td>Number of stars in planetary system</td>
+</tr>
+<tr class="even">
+<td><code>sy_pnum</code></td>
+<td>num_planets</td>
+<td>Number of planets in planetary system</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="data-loading-and-inspection" class="level1">
+<h1>Data Loading and Inspection</h1>
+<div id="fb6218b8" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load Data</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df_raw <span class="op">=</span> load_data(refresh<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>“First 5 rows of raw data:</p>
+<div id="b1f3187a" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect raw data</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>display(df_raw.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">pl_name</th>
+<th data-quarto-table-cell-role="th">hostname</th>
+<th data-quarto-table-cell-role="th">discoverymethod</th>
+<th data-quarto-table-cell-role="th">disc_year</th>
+<th data-quarto-table-cell-role="th">pl_orbper</th>
+<th data-quarto-table-cell-role="th">pl_rade</th>
+<th data-quarto-table-cell-role="th">pl_bmasse</th>
+<th data-quarto-table-cell-role="th">pl_orbsmax</th>
+<th data-quarto-table-cell-role="th">st_mass</th>
+<th data-quarto-table-cell-role="th">st_rad</th>
+<th data-quarto-table-cell-role="th">st_teff</th>
+<th data-quarto-table-cell-role="th">sy_dist</th>
+<th data-quarto-table-cell-role="th">sy_snum</th>
+<th data-quarto-table-cell-role="th">sy_pnum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Kepler-257 d</td>
+<td>Kepler-257</td>
+<td>Transit</td>
+<td>2014</td>
+<td>24.664551</td>
+<td>4.950000</td>
+<td>21.70</td>
+<td>0.160000</td>
+<td>0.916</td>
+<td>1.037</td>
+<td>5180.0</td>
+<td>780.2560</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>TOI-1758 b</td>
+<td>TOI-1758</td>
+<td>Transit</td>
+<td>2024</td>
+<td>20.705075</td>
+<td>3.620000</td>
+<td>6.90</td>
+<td>0.141409</td>
+<td>0.880</td>
+<td>0.810</td>
+<td>5169.0</td>
+<td>96.6215</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Kepler-607 c</td>
+<td>Kepler-607</td>
+<td>Transit</td>
+<td>2021</td>
+<td>39.676800</td>
+<td>2.760012</td>
+<td>8.05</td>
+<td>0.215070</td>
+<td>0.808</td>
+<td>0.888</td>
+<td>5244.0</td>
+<td>519.1220</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Kepler-1040 b</td>
+<td>Kepler-1040</td>
+<td>Transit</td>
+<td>2016</td>
+<td>201.121400</td>
+<td>2.080000</td>
+<td>4.98</td>
+<td>0.672490</td>
+<td>0.980</td>
+<td>0.960</td>
+<td>5694.0</td>
+<td>482.1190</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Kepler-343 b</td>
+<td>Kepler-343</td>
+<td>Transit</td>
+<td>2014</td>
+<td>8.968550</td>
+<td>2.410000</td>
+<td>6.39</td>
+<td>0.088000</td>
+<td>1.055</td>
+<td>1.433</td>
+<td>5807.0</td>
+<td>927.1930</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The column names currently used by the data are not intuitive, so the new names detailed above are applied.</p>
+<div id="52b675f3" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">pl_name</th>
+<th data-quarto-table-cell-role="th">hostname</th>
+<th data-quarto-table-cell-role="th">discoverymethod</th>
+<th data-quarto-table-cell-role="th">disc_year</th>
+<th data-quarto-table-cell-role="th">pl_orbper</th>
+<th data-quarto-table-cell-role="th">pl_rade</th>
+<th data-quarto-table-cell-role="th">pl_bmasse</th>
+<th data-quarto-table-cell-role="th">pl_orbsmax</th>
+<th data-quarto-table-cell-role="th">st_mass</th>
+<th data-quarto-table-cell-role="th">st_rad</th>
+<th data-quarto-table-cell-role="th">st_teff</th>
+<th data-quarto-table-cell-role="th">sy_dist</th>
+<th data-quarto-table-cell-role="th">sy_snum</th>
+<th data-quarto-table-cell-role="th">sy_pnum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Kepler-257 d</td>
+<td>Kepler-257</td>
+<td>Transit</td>
+<td>2014</td>
+<td>24.664551</td>
+<td>4.950000</td>
+<td>21.70</td>
+<td>0.160000</td>
+<td>0.916</td>
+<td>1.037</td>
+<td>5180.0</td>
+<td>780.2560</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>TOI-1758 b</td>
+<td>TOI-1758</td>
+<td>Transit</td>
+<td>2024</td>
+<td>20.705075</td>
+<td>3.620000</td>
+<td>6.90</td>
+<td>0.141409</td>
+<td>0.880</td>
+<td>0.810</td>
+<td>5169.0</td>
+<td>96.6215</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Kepler-607 c</td>
+<td>Kepler-607</td>
+<td>Transit</td>
+<td>2021</td>
+<td>39.676800</td>
+<td>2.760012</td>
+<td>8.05</td>
+<td>0.215070</td>
+<td>0.808</td>
+<td>0.888</td>
+<td>5244.0</td>
+<td>519.1220</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Kepler-1040 b</td>
+<td>Kepler-1040</td>
+<td>Transit</td>
+<td>2016</td>
+<td>201.121400</td>
+<td>2.080000</td>
+<td>4.98</td>
+<td>0.672490</td>
+<td>0.980</td>
+<td>0.960</td>
+<td>5694.0</td>
+<td>482.1190</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Kepler-343 b</td>
+<td>Kepler-343</td>
+<td>Transit</td>
+<td>2014</td>
+<td>8.968550</td>
+<td>2.410000</td>
+<td>6.39</td>
+<td>0.088000</td>
+<td>1.055</td>
+<td>1.433</td>
+<td>5807.0</td>
+<td>927.1930</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Before conducting analysis on or further cleaning the data, we inspect the data types and missingness. Since this analysis seeks to find if there is a relationship between planetary system parameters and their discovery method, we also inspect the different types of discovery methods and their frequencies.</p>
+<div id="09d61a77" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Data types: </span><span class="ch">\n</span><span class="sc">{</span>df<span class="sc">.</span>dtypes<span class="sc">}</span><span class="ss"> </span><span class="ch">\n</span><span class="ss"> </span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Missingness: </span><span class="ch">\n</span><span class="sc">{</span>df<span class="sc">.</span>isna()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> </span><span class="ch">\n</span><span class="ss"> </span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique discovery Methods: </span><span class="ch">\n</span><span class="sc">{</span>df[<span class="st">"method"</span>]<span class="sc">.</span>value_counts()<span class="sc">}</span><span class="ss"> </span><span class="ch">\n</span><span class="ss"> </span><span class="ch">\n</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Data types: 
+planet_name          str
+star_name            str
+method               str
+year               int64
+orbit_period     float64
+planet_radius    float64
+planet_mass      float64
+orbit_radius     float64
+star_mass        float64
+star_radius      float64
+star_temp        float64
+distance         float64
+num_stars          int64
+num_planets        int64
+dtype: object 
+ 
+
+Missingness: 
+planet_name        0
+star_name          0
+method             0
+year               0
+orbit_period     358
+planet_radius     50
+planet_mass       31
+orbit_radius     499
+star_mass          9
+star_radius      336
+star_temp        311
+distance          28
+num_stars          0
+num_planets        0
+dtype: int64 
+ 
+
+Unique discovery Methods: 
+method
+Transit                          4801
+Radial Velocity                  1206
+Microlensing                      296
+Imaging                            99
+Transit Timing Variations          29
+Eclipse Timing Variations          17
+Orbital Brightness Modulation       9
+Astrometry                          8
+Pulsar Timing                       8
+Pulsation Timing Variations         2
+Disk Kinematics                     1
+Name: count, dtype: int64 
+ 
+</code></pre>
+</div>
+</div>
+<p>Transit and Radial Velocity are the most common methods of exoplanet discovery, followed by Microlensing then Imaging. Comparatively, very few planets have been found by other methods. Different methods of discovery may be associated with different levels or methods of study, so it may be useful to compare missingness with discovery method in mind. <code>n_in_data</code> is the count of exoplanets discovered using that method, a higher value is more represented in the data.</p>
+<div id="b56b80eb" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set columns essential to analysis</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>essential_cols <span class="op">=</span> [<span class="st">"planet_mass"</span>, <span class="st">"star_mass"</span>, <span class="st">"orbit_period"</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Show missingness by discovery method</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>missing_by_method <span class="op">=</span> df.groupby(<span class="st">"method"</span>).<span class="bu">apply</span>(<span class="kw">lambda</span> group: group.isna().<span class="bu">sum</span>())</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>missing_by_method[<span class="st">"n_in_data"</span>] <span class="op">=</span> df[<span class="st">"method"</span>].value_counts()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>display(missing_by_method.sort_values(<span class="st">"n_in_data"</span>, ascending <span class="op">=</span> <span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">planet_name</th>
+<th data-quarto-table-cell-role="th">star_name</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">orbit_period</th>
+<th data-quarto-table-cell-role="th">planet_radius</th>
+<th data-quarto-table-cell-role="th">planet_mass</th>
+<th data-quarto-table-cell-role="th">orbit_radius</th>
+<th data-quarto-table-cell-role="th">star_mass</th>
+<th data-quarto-table-cell-role="th">star_radius</th>
+<th data-quarto-table-cell-role="th">star_temp</th>
+<th data-quarto-table-cell-role="th">distance</th>
+<th data-quarto-table-cell-role="th">num_stars</th>
+<th data-quarto-table-cell-role="th">num_planets</th>
+<th data-quarto-table-cell-role="th">n_in_data</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">method</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Transit</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>24</td>
+<td>431</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>15</td>
+<td>0</td>
+<td>0</td>
+<td>4801</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Radial Velocity</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>37</td>
+<td>1</td>
+<td>43</td>
+<td>0</td>
+<td>6</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>1206</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Microlensing</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>284</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>0</td>
+<td>294</td>
+<td>289</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>296</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Imaging</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>72</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>8</td>
+<td>20</td>
+<td>9</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>99</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Transit Timing Variations</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>29</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Eclipse Timing Variations</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>7</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Orbital Brightness Modulation</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Pulsar Timing</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>8</td>
+<td>7</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Astrometry</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Pulsation Timing Variations</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Disk Kinematics</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The fields essential to the research question are <code>planet_mass</code>, <code>star_mass</code>, <code>orbit_period</code>, and <code>method</code>. There are no missing values in <code>method</code>. If all missing values were dropped, all observations for Disk Kinematics and Pulsar Timing would be removed, as well as most of the values for Microlensing, Imaging, Eclipse Timing Variations, and Orbital Brightness Modulation. 79.33% of missing values for <code>orbit_period</code> are for planets discovered by Microlensing.</p>
+<p>There are a total of 398 missing values in the 4 essential fields, which represents 6.15 % of observations. This would still give a working dataset with enough observations for this analysis. However, it would mean some methods of discovery have nearly no observations and will be severely underrepresented.</p>
+<div id="842144e6" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>transit_and_rv_only <span class="op">=</span> df.loc[df[<span class="st">"method"</span>].isin([<span class="st">"Transit"</span>, <span class="st">"Radial Velocity"</span>])]</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>display(transit_and_rv_only.groupby(<span class="st">"method"</span>).<span class="bu">apply</span>(<span class="kw">lambda</span> group: group.isna().<span class="bu">sum</span>())[essential_cols])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">planet_mass</th>
+<th data-quarto-table-cell-role="th">star_mass</th>
+<th data-quarto-table-cell-role="th">orbit_period</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">method</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Radial Velocity</th>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Transit</th>
+<td>24</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="sources" class="level1">
+<h1>Sources</h1>
+<ul>
+<li>[1] https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&amp;config=PSCompPars</li>
+<li>[2] https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html</li>
+<li>[3] https://www.markdownlang.com/extended/tables.html</li>
+<li>[4] https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html</li>
+</ul>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

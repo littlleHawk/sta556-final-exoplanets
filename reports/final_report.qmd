@@ -1,0 +1,111 @@
+---
+title: "Exoplanets"
+author: "Sakina Lord"
+format: html
+jupyter: exoplanets
+---
+
+# Introduction
+ 
+This analysis uses data from the [NASA Exoplanet archive](https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=PSCompPars) Planetary Systems Composite Data (`pscomppars`) data set. This dataset contains information about known expolanets, including their method of discovery, stellar system, and orbit among other points. This dataset is derived from the Planetary Systems (`ps`) dataset in the same Exoplanet Archive using the `defalut_flg` value. How this is done precicesly can be found in the data set [documentation](https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html)[2].
+
+The unit of observation in the Composite data set is one confirmed exoplanet, with measurements coaleced into one row per planet based on the the Planetary Systems data which contains multiple rows per planet as the observational unit of the Planetary Systems set is one row per exoplanet x parameter measurement reference pair. Thus, a limitation of this dataset is that data accross a single row for a single planet and it's stellar body may have values that disagree slightly with each other as they come from multiple sources. Another limitation is that this data exhibits selection bias as it only contains confirmed exoplanets. Discovering and confirming exoplanets is easier to do on larger bodies and closer systems.
+
+This analysis seeks to compare the relationship between planetary mass, host mass, and orbital radius with the discovery method of that exoplanet. The original data contains 6467 observations accross ~187 fields. This analysis calls only the following columns from the Table Accesss Protocal (TAP) interface using python's `requests` library. Different fields can be selected by changing the `COLUMNS` list in `src/pull_data.py`. Descriptions are from the [data dictionary](https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html) provided alongside the dataset [4].
+
+| Raw column name | Processed name | Description |
+|-----------------|----------------|-------------|
+| `pl_name`| planet_name | Planet name |
+| `hostname`| star_name | Stellar host name |
+| `discoverymethod`| method | Method by which the planet was first identified|
+| `disc_year`| year | Year of discovery| 
+| `pl_orbper`| orbit_period| Orbital period (days) | 
+| `pl_rade`| planet_radius| Planet radius (units of Earth radius) | 
+| `pl_bmasse`| planet_mass | Best estimate availiable of planet mass (units of Earth masses)| 
+| `pl_orbsmax`| orbit_radius | Orbit semi-major axis (astronomical units)| 
+| `st_mass`| star_mass | Stellar mass of host star (units of Sun mass)| 
+| `st_rad`| star_radius | Stellar radius (units of Sun radius)| 
+| `st_teff`| star_temp | Stellar Effective Temparature (Kelvin)| 
+| `sy_dist`| distance | Distance to planetary system (parsecs)| 
+| `sy_snum`| num_stars| Number of stars in planetary system| 
+| `sy_pnum`| num_planets | Number of planets in planetary system| 
+
+```{python}
+#| echo: false
+# Libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from src.pull_data import load_data
+```
+
+# Data Loading and Inspection
+```{python}
+# Load Data
+df_raw = load_data(refresh=False)
+```
+
+
+"First 5 rows of raw data: 
+```{python}
+# Inspect raw data
+display(df_raw.head())
+```
+
+The column names currently used by the data are not intuitive, so the new names detailed above are applied.
+```{python}
+#| echo: false
+rename_mapping = {"pl_name" : "planet_name",
+                   "hostname" : "star_name",
+                   "discoverymethod" : "method",
+                   "disc_year" : "year",
+                   "pl_orbper" : "orbit_period",
+                   "pl_rade" : "planet_radius",
+                   "pl_bmasse" : "planet_mass",
+                   "pl_orbsmax" : "orbit_radius",
+                   "st_mass" : "star_mass",
+                   "st_rad" : "star_radius",
+                   "st_teff" : "star_temp",
+                   "sy_dist" : "distance",
+                   "sy_snum" : "num_stars",
+                   "sy_pnum" : "num_planets"}
+df = df_raw.rename(columns = rename_mapping)
+# Inspect renamed data
+display(df_raw.head())
+```
+
+Before conducting analysis on or further cleaning the data, we inspect the data types and missingness. Since this analysis seeks to find if there is a relationship between planetary system parameters and their discovery method, we also inspect the different types of discovery methods and their frequencies.
+
+```{python}
+print(f"Data types: \n{df.dtypes} \n \n")
+print(f"Missingness: \n{df.isna().sum()} \n \n")
+print(f"Unique discovery Methods: \n{df["method"].value_counts()} \n \n")
+```
+
+Transit and Radial Velocity are the most common methods of exoplanet discovery, followed by Microlensing then Imaging. Comparatively, very few planets have been found by other methods. Different methods of discovery may be associated with different levels or methods of study, so it may be useful to compare missingness with discovery method in mind. `n_in_data` is the count of exoplanets discovered using that method, a higher value is more represented in the data.
+
+```{python}
+# set columns essential to analysis
+essential_cols = ["planet_mass", "star_mass", "orbit_period"]
+# Show missingness by discovery method
+missing_by_method = df.groupby("method").apply(lambda group: group.isna().sum())
+missing_by_method["n_in_data"] = df["method"].value_counts()
+display(missing_by_method.sort_values("n_in_data", ascending = False))
+```
+
+
+The fields essential to the research question are `planet_mass`, `star_mass`, `orbit_period`, and `method`. There are no missing values in `method`. If all missing values were dropped, all observations for Disk Kinematics and Pulsar Timing would be removed, as well as most of the values for Microlensing, Imaging, Eclipse Timing Variations, and Orbital Brightness Modulation. `{python} str(round(missing_by_method["orbit_period"]["Microlensing"]/missing_by_method["orbit_period"].sum(axis = 0)*100, 2))`% of missing values for `orbit_period` are for planets discovered by Microlensing.
+
+There are a total of `{python} str(df[essential_cols].isna().sum().sum())` missing values in the 4 essential fields, which represents `{python} str(round(df[essential_cols].isna().sum().sum()/len(df)*100, 2))` % of observations. This would still give a working dataset with enough observations for this analysis. However, it would mean some methods of discovery have nearly no observations and will be severely underrepresented.
+
+```{python}
+transit_and_rv_only = df.loc[df["method"].isin(["Transit", "Radial Velocity"])]
+display(transit_and_rv_only.groupby("method").apply(lambda group: group.isna().sum())[essential_cols])
+```
+
+# Sources
+- [1] https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=PSCompPars
+- [2] https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html
+- [3] https://www.markdownlang.com/extended/tables.html
+- [4] https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html
