@@ -2,6 +2,8 @@
 title: "Exoplanets"
 author: "Sakina Lord"
 format: html
+execute:
+  echo: true
 jupyter: exoplanets
 ---
 
@@ -36,11 +38,21 @@ This analysis seeks to compare the relationship between planetary mass, host mas
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import seaborn as sns
 
+import src.utils as utils
 from src.pull_data import load_data
 ```
 
-# Data Loading and Inspection
+```{python}
+# Global constants,
+# set columns essential to analysis
+ESSENTIAL_COLS = ["planet_mass", "star_mass", "orbit_period", "distance"]
+
+```
+
+# 1 Data
+## 1.1 Data Loading and Inspection
 ```{python}
 # Load Data
 df_raw = load_data(refresh=False)
@@ -72,24 +84,29 @@ rename_mapping = {"pl_name" : "planet_name",
                    "sy_pnum" : "num_planets"}
 df = df_raw.rename(columns = rename_mapping)
 # Inspect renamed data
-display(df_raw.head())
+display(df.head())
 ```
 
 Before conducting analysis on or further cleaning the data, we inspect the data types and missingness. Since this analysis seeks to find if there is a relationship between planetary system parameters and their discovery method, we also inspect the different types of discovery methods and their frequencies.
 
 ```{python}
 print(f"Data types: \n{df.dtypes} \n \n")
+```
+
+The listed data types are accurate to the values they describe. Names and methods are truly strings, year and counts of stars and planets are integers, and all other observations are to different non-integer precisions, so floats are aproppriate. No data type cleaning is necessary.
+
+```{python}
 print(f"Missingness: \n{df.isna().sum()} \n \n")
 print(f"Unique discovery Methods: \n{df["method"].value_counts()} \n \n")
 ```
 
-Transit and Radial Velocity are the most common methods of exoplanet discovery, followed by Microlensing then Imaging. Comparatively, very few planets have been found by other methods. Different methods of discovery may be associated with different levels or methods of study, so it may be useful to compare missingness with discovery method in mind. `n_in_data` is the count of exoplanets discovered using that method, a higher value is more represented in the data.
+Transit and Radial Velocity are the most common methods of exoplanet discovery, followed by Microlensing then Imaging. Comparatively, very few planets have been found by other methods. Different methods of discovery may be associated with different levels or methods of study, so it may be useful to compare missingness with discovery method in mind. `n_in_data` is the count of exoplanets discovered using that method, a# set columns essential to analysis
+ESSENTIAL_COLS = ["planet_mass", "star_mass", "orbit_period", "distance"] higher value is more represented in the data.
 
 ```{python}
-# set columns essential to analysis
-essential_cols = ["planet_mass", "star_mass", "orbit_period"]
 # Show missingness by discovery method
-missing_by_method = df.groupby("method").apply(lambda group: group.isna().sum())
+missing_by_method = utils.get_grouped_missingness(group_col= "method", df = df, select_cols= ESSENTIAL_COLS)
+# aditional column to see frequency of each method in the dataset
 missing_by_method["n_in_data"] = df["method"].value_counts()
 display(missing_by_method.sort_values("n_in_data", ascending = False))
 ```
@@ -97,11 +114,235 @@ display(missing_by_method.sort_values("n_in_data", ascending = False))
 
 The fields essential to the research question are `planet_mass`, `star_mass`, `orbit_period`, and `method`. There are no missing values in `method`. If all missing values were dropped, all observations for Disk Kinematics and Pulsar Timing would be removed, as well as most of the values for Microlensing, Imaging, Eclipse Timing Variations, and Orbital Brightness Modulation. `{python} str(round(missing_by_method["orbit_period"]["Microlensing"]/missing_by_method["orbit_period"].sum(axis = 0)*100, 2))`% of missing values for `orbit_period` are for planets discovered by Microlensing.
 
-There are a total of `{python} str(df[essential_cols].isna().sum().sum())` missing values in the 4 essential fields, which represents `{python} str(round(df[essential_cols].isna().sum().sum()/len(df)*100, 2))` % of observations. This would still give a working dataset with enough observations for this analysis. However, it would mean some methods of discovery have nearly no observations and will be severely underrepresented.
+There are a total of `{python} str(df[ESSENTIAL_COLS].isna().sum().sum())` missing values in the 4 essential fields, which represents `{python} str(round(df[ESSENTIAL_COLS].isna().sum().sum()/len(df)*100, 2))` % of observations. This would still give a working dataset with enough observations for this analysis. However, it would mean some methods of discovery have nearly no observations and will be severely underrepresented.
+
+## 1.2 Data Cleaning
 
 ```{python}
+# select only transit and radial velocity discovery methods
 transit_and_rv_only = df.loc[df["method"].isin(["Transit", "Radial Velocity"])]
-display(transit_and_rv_only.groupby("method").apply(lambda group: group.isna().sum())[essential_cols])
+# remove rows with missing values
+transit_and_rv_no_missing = transit_and_rv_only.dropna()
+
+display(utils.get_grouped_missingness(group_col= "method", 
+                                      df = transit_and_rv_only,
+                                      select_cols= ESSENTIAL_COLS))
+```
+
+If the dataset is restricted to include only the 2 most common methods of discovery, the data will be less imbalanced accross methods and still have a workable set after removing missingness. Including only Transit and Radial Velocity discovery methods yields a dataset of n = `{python} len(transit_and_rv_only)`. Removing observations with missing values removes exoplanets that are likely understudied; the level of study of an exoplanet is not important to the research quesion, so this does not skew the analysis. After removing missing values, this gives a dataset of n = `{python} len(transit_and_rv_no_missing)`. This will be the dataset used for analysis.
+
+`Transit` refers to exoplanets discovered using the transit method, which uses a small dip in a star's brightness when a planet passes in front of it to detect exoplanets [5]. `Radial Velocity`, also known as the Doppler method, detects exoplanets by measuring the small movement of a stellar host caused the gravitational pull of the planet [5]. Based solely on how these methods differ, Radial Velocity likely detects larger planets with smaller orbits around their stellar hosts than those discovered by the transit method.
+
+```{python}
+# save analysis dataset
+analysis_path = "data/processed/analysis.csv"
+transit_and_rv_no_missing.to_csv(analysis_path, index_label="Index")
+```
+
+# 2 Analysis
+
+```{python}
+# Load data
+analysis_df = pd.read_csv(analysis_path)
+display(analysis_df.head())
+```
+
+## 2.1 Data Standardization
+
+Values in this dataset range from the thousands to the thousandsths. To improve least squares analysis an reduce the impact of these different scales on the estimations, these should be standardized.
+```{python}
+std_df = utils.standardize_data(analysis_df)
+display(std_df.head())
+```
+
+We can compare the scales of the original and standardized data to see the standardized data now contains columns that are are more comparable scales.
+```{python}
+display(utils.create_summary_table(analysis_df))
+display(utils.create_summary_table(std_df))
+```
+
+## 2.2 EDA
+
+```{python}
+#| echo: False
+fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(7, 9))
+fig.suptitle("Histograms of planet and star masses by discovery method")
+# Histogram of planet mass by discovery method
+plt.subplot(3, 1, 1)
+sns.histplot(
+    data=std_df,
+    x="planet_mass",
+    hue="method",
+    multiple="layer",
+    alpha=0.5
+)
+
+plt.yscale("log")
+plt.ylabel("Count (log scale)")
+plt.xlabel("Standardized Planet Mass")
+
+plt.subplot(3, 1, 2)
+sns.histplot(
+    data=std_df,
+    x="star_mass",
+    hue="method",
+    multiple="layer",
+    alpha=0.5
+)
+
+plt.yscale("log")
+plt.ylabel("Count (log scale)")
+plt.xlabel("Standardized Star Mass")
+
+plt.subplot(3, 1, 3)
+sns.histplot(
+    data=std_df,
+    x="orbit_period",
+    hue="method",
+    multiple="layer",
+    alpha=0.5
+)
+
+plt.yscale("log")
+plt.ylabel("Count (log scale)")
+plt.xlabel("Standardized Orbital Period (days)")
+
+plt.savefig("figures/1_masses_and_orbit_pd.png")
+plt.show()
+```
+
+The distributions of standardized planet mass, stellar mass, and orbital period show a few planets with a much larger mass, stellar masss, and higher orbital periods than the others. 
+
+```{python}
+outliers = std_df.loc[
+                (std_df["planet_mass"] > 10) |
+                (std_df["star_mass"] > 10) |
+                (std_df["orbit_period"] > 20)
+            ]
+display(outliers)
+```
+
+The presence of these `{python} str(len(outliers))` outliers indicate computational methods down the line might be better suited to use median comparison rather than means.
+
+```{python}
+#| echo: False
+# Bar chart of count of discoveries by year, by method
+
+# Aggregate discovery counts
+discovery_counts = (
+    std_df.groupby(["year", "method"])["planet_name"]
+    .count()
+    .reset_index(name="count")
+)
+
+# Plot
+sns.barplot(
+    data=discovery_counts,
+    x="year",
+    y="count",
+    hue="method"
+)
+
+plt.xlabel("Discovery Year")
+plt.ylabel("Number of Discoveries")
+plt.title("Planet discoveries by year and method")
+plt.xticks(rotation=90)
+plt.legend(title="Discovery Method")
+plt.show()
+```
+
+```{python}
+#| echo: False
+# scatter plot of star mass and planet mass
+sns.scatterplot(
+    data = analysis_df,
+    x = "planet_mass",
+    y = "star_mass",
+    hue = "method",
+    alpha = 0.5
+)
+
+plt.yscale("log")
+plt.xscale("log")
+plt.xlabel("Planet Mass (Earth Mass)")
+plt.ylabel("Star Mass (Sun Mass)")
+plt.title("Scaterplot of planet versus star mass")
+```
+
+
+```{python}
+#| echo: False
+# scatter plot of star mass, planet mass, and distance
+fig = plt.figure(figsize=(10, 7))
+ax = fig.add_subplot(111, projection="3d")
+
+scatter = ax.scatter(
+    analysis_df["planet_mass"],
+    analysis_df["star_mass"],
+    analysis_df["distance"],
+    c=analysis_df["method"].astype("category").cat.codes,
+    alpha=0.5,
+    cmap="cividis"
+)
+
+# Logarithmic scales
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.set_zscale("log")
+
+# Axis labels
+ax.set_xlabel("Planet Mass (log Earth Mass)")
+ax.set_ylabel("Star Mass (log Sun Mass)")
+ax.set_zlabel("Distance (log parsecs)")
+
+ax.set_title("3D Scatterplot of Planet Mass, Star Mass, and Distance")
+
+# Legend for discovery methods
+handles, _ = scatter.legend_elements()
+methods = analysis_df["method"].astype("category").cat.categories
+
+ax.legend(handles, methods, title="Method")
+
+plt.show()
+```
+
+```{python}
+#| echo: False
+#  Correlation matrix of variables
+sns.heatmap(std_df.select_dtypes("number")[ESSENTIAL_COLS].corr(), annot = True,
+fmt = ".2f")
+```
+
+# 2.3 Computational Methods
+
+# 2.3.1 Permutation tests
+Since this analysis aims to identify if planet mass, star mass, orbital period, and distance of the planetary system differ by discovery method, a permutation test is used to determine if the method labels are echangeable. Based on the EDA in section 2.2, exoplanets discovered by transit generally seem to have lower masses, lower stellar host masses, and shorter orbital periods than those discovered by radial velocity. This supports the hypothesis put forth in section 1.2.
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+# 2.3.2 Bootstrap of differences
+Now that the permutation tests have confirmed there is a difference between exoplanets discovered by each method, it is useful to try and quantify *by how much*.
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
 ```
 
 # Sources
@@ -109,3 +350,4 @@ display(transit_and_rv_only.groupby("method").apply(lambda group: group.isna().s
 - [2] https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html
 - [3] https://www.markdownlang.com/extended/tables.html
 - [4] https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html
+- [5] https://www.exoplanetatlas.com/guides/discovery-methods
