@@ -1,4 +1,4 @@
 Source:  https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=
 Query: SELECT pl_name, hostname, discoverymethod, disc_year, pl_orbper, pl_rade, pl_bmasse, pl_orbsmax, st_mass, st_rad, st_teff, sy_dist, sy_snum, sy_pnum FROM pscomppars
-Retrieved: 2026-12-05 17:42:41.545195
+Retrieved: 2026-12-07 16:03:29.579099
 Rows: 6476
