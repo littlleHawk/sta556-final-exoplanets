@@ -1,7 +1,6 @@
 # Exoplanets
 
-Sakina Lord
-STA556 Fall 2026
+Sakina Lord | STA556 Fall 2026
 
 An exploration or reporducible workflows and analysis of exoplanets discovered using the Transit and Radial Velocity method. This analysis uses data from the [NASA Exoplanet archive](https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=PSCompPars) [1] Planetary Systems Composite Data (`pscomppars`) data set.
 
@@ -11,6 +10,8 @@ Supporting functions are found in `src`, figures are saved to `figures`, and dat
 
 ## How to generate the report
 
+## As-is
+
 To create the report using the data original to it, run from repository root using:
 
 ```{bash}
@@ -18,12 +19,16 @@ source final_proj/bin/activate
 quarto render reports/final_report.qmd
 ```
 
+## With newest data
+
 New exoplanets are always being discovered! To refresh the data to the most recent update in [1], open `reports/final_report.qmd` and set `REFRESH = True`. Then, run from root using:
 
 ```{bash}
 source final_proj/bin/activate
 quarto render reports/final_report.qmd
 ```
+
+Note the prose in the report may change in the light of new data.
 
 ## Sources
 
